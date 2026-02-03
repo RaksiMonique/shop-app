@@ -53,6 +53,29 @@ function populateInventoryTable() {
     }
 }
 
+function addInventory(name,price,quantity){
+    for(let i = 0; i < inventory.length; i++){
+        if(inventory[i].name === name){
+            inventory[i].quantity += quantity;
+            inventory[i].lastUpdated = new Date().toISOString();
+            return;
+        }
+    }
+    const newItem = new InventoryItem(name,price,quantity,new Date().toISOString());
+    inventory.push(newItem);
+}
+
+function addListenerToAddInventoryForm(){
+    function handleSubmitEvent(event){
+        event.preventDefault();
+        const data = Object.fromEntries(new )
+    }
+    const formBody = document.getElementById('update-inventory-form');
+    formBody.addEventListener('submit')
+}
+
+
+
 populateInventoryTable();
 
 
